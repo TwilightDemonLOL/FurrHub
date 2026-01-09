@@ -1,0 +1,58 @@
+local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/bloodball/-back-ups-for-libs/main/modern"))()
+local Blocks = lib:Tab("Give Blocks")
+local Mass = lib:Tab("Give Mass Blocks")
+local Plr = lib:Tab("Player")
+local misc = lib:Tab("MiscScripts")
+local selfHumanoid = game:GetService("Players").LocalPlayer.Character.Humanoid
+local StarterGui = game:GetService("StarterGui")
+Blocks:Button("Lucky Block", function()
+    game.ReplicatedStorage.SpawnLuckyBlock:FireServer()
+end)
+Blocks:Button("Super Block", function()
+    game.ReplicatedStorage.SpawnSuperBlock:FireServer()
+end)
+Blocks:Button("Diamond Block", function()
+    game.ReplicatedStorage.SpawnDiamondBlock:FireServer()
+end)
+Blocks:Button("Rainbow Block", function()
+    game.ReplicatedStorage.SpawnRainbowBlock:FireServer()
+end)
+Blocks:Button("Galaxy Block", function()
+    game.ReplicatedStorage.SpawnGalaxyBlock:FireServer()
+end)
+Mass:Button("Give All Items", function()
+    for i = 1,2000 do
+        game.ReplicatedStorage.SpawnLuckyBlock:FireServer()
+        game.ReplicatedStorage.SpawnSuperBlock:FireServer()
+        game.ReplicatedStorage.SpawnDiamondBlock:FireServer()
+        game.ReplicatedStorage.SpawnRainbowBlock:FireServer()
+        game.ReplicatedStorage.SpawnGalaxyBlock:FireServer()
+    end
+end)
+Mass:Toggle("Loop give all items", function(state)
+    _G.LoopState = state
+    while _G.LoopState do
+        wait(0.01)
+        game.ReplicatedStorage.SpawnLuckyBlock:FireServer()
+        game.ReplicatedStorage.SpawnSuperBlock:FireServer()
+        game.ReplicatedStorage.SpawnDiamondBlock:FireServer()
+        game.ReplicatedStorage.SpawnRainbowBlock:FireServer()
+        game.ReplicatedStorage.SpawnGalaxyBlock:FireServer()
+    end
+end)
+Plr:TextBox("Speed", function(num)
+    if tonumber(num) == nil then
+        StarterGui:SetCore("SendNotification", {
+            Title = "NOT A NUMBER",
+            Text = "The value you entered is NOT a number, please enter a number",
+        })
+    else
+        selfHumanoid.WalkSpeed = num
+    end
+end)
+misc:Button("Infinite Yield", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+end)
+misc:Button("Nameless Admin", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/Source'))()
+end)
